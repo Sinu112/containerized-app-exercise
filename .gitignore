@@ -1,6 +1,9 @@
 # mac junk
 .DS_Store
 
+# Local database files, service logs, and browser verification artifacts
+.local/
+
 # visual studio code junk
 .vscode/
 .vscode/settings.json
