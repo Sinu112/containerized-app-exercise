@@ -1,0 +1,28 @@
+name: Web app
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests-js/*.test.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: web-app/requirements*.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest tests --cov=camera_web --cov-report=term-missing --cov-fail-under=80
+      - run: docker build -t reportlens-web:test .
