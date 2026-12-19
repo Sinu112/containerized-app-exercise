@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff4f6">
+  <meta name="description" content="Turn an English complete blood count report into clear, source-linked explanations. Photograph, verify, and understand.">
+  <title>ReportLens · Understand your blood report</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#new" aria-label="ReportLens home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 4.5h10l5 5v9.5M9 4.5a3 3 0 0 0-3 3V24a3 3 0 0 0 3 3h8M19 4.5V10h5M11 14h8M11 18h4"/><circle cx="22" cy="23" r="5"/><path d="m26 27 3 3"/></svg></span>
+      <span>Report<span class="brand-light">Lens</span><small>A little more clarity.</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Report workspace">
+      <a class="nav-link active" href="#new" data-page="new"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span>Read a report</span></a>
+      <a class="nav-link" href="#history" data-page="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6M12 7v5l3 2"/></svg><span>Report history</span><span class="nav-count" id="history-count">0</span></a>
+      <a class="nav-link" href="#guide" data-page="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C9 3 5 3 3 4v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-2-1-6-1-9 1v15"/></svg><span>Reading guide</span></a>
+    </nav>
+    <span class="educational-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg>Educational use</span>
+  </header>
+
+  <div class="app-shell">
+    <main id="main-content" tabindex="-1">
+      <div id="workspace-status" class="status-message" role="status" aria-live="polite" hidden></div>
+      <section id="page-new" class="page" aria-labelledby="main-heading">
+        <div class="report-hero">
+          <div class="hero-copy">
+            <span class="scope-chip">A LITTLE MORE CLARITY</span>
+            <h1 id="main-heading">Your report.<br> A little clearer.</h1>
+            <p>Make sense of your blood count.<br>At your pace, in everyday words.</p>
+            <span class="hero-caption">PHOTOGRAPH. VERIFY. UNDERSTAND.</span>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-orbit"></div>
+            <div class="clarity-art">
+              <span class="cell-orb-shadow"></span>
+              <span class="cell-orb cell-orb-green"></span>
+              <span class="cell-orb cell-orb-amber"></span>
+              <span class="cell-orb cell-orb-blue"></span>
+              <span class="orb-spark">+</span>
+            </div>
+            <div class="glass-caption"><span class="glass-caption-mark">✦</span><span>Small details.<br><strong>A clearer picture.</strong></span></div>
+            <span class="visual-caption">A CLOSER LOOK AT YOUR CBC</span>
+          </div>
+        </div>
+        <div class="report-surface">
+          <svg class="surface-edge" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C170 78 300 -18 505 12S890 91 1200 26V64H0Z"/></svg>
+          <ol class="workflow" aria-label="Report reading steps"><li class="current" id="step-upload"><span>1</span> Add your report</li><li id="step-review"><span>2</span> Check the details</li><li id="step-understand"><span>3</span> Understand your results</li></ol>
+          <div id="status" class="status-message" role="status" aria-live="polite" hidden></div>
+
+          <div id="intake-view">
+            <div class="intake-grid">
+              <section class="card upload-card" aria-labelledby="upload-heading">
+                <div class="section-topline"><span class="section-kicker">YOUR NEXT STEP</span><span class="upload-type">English · CBC report</span></div>
+                <h2 id="upload-heading">Let’s look at your report.</h2><p class="section-description">Add a clear photo of your English blood count report.</p>
+                <form id="upload-form">
+                  <div class="drop-zone" id="drop-zone">
+                    <div class="document-art" aria-hidden="true"><svg viewBox="0 0 112 100"><rect class="paper-shadow" x="23" y="16" width="66" height="77" rx="8" transform="rotate(8 56 50)"/><rect class="paper" x="21" y="8" width="66" height="78" rx="8"/><path class="paper-cross" d="M36 24v12m-6-6h12"/><path class="paper-line" d="M51 26h20M51 33h13M33 49h38M33 59h25M33 69h31"/><circle class="paper-circle" cx="83" cy="75" r="17"/><path class="paper-check" d="m76 75 5 5 9-10"/></svg></div>
+                    <div id="empty-file"><h3>A clearer photo. A better reading.</h3><p>Keep the page flat, well lit, and fully in frame.</p></div>
+                    <div id="selected-file" class="selected-file" hidden><img id="selected-preview" alt="Selected report preview"><div><strong id="selected-name"></strong><span id="selected-size"></span></div><button id="remove-file" class="icon-button" type="button" aria-label="Remove selected photo">×</button></div>
+                    <div class="input-actions"><button id="phone-camera" class="button primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 6 8H3v12h18V8h-3l-2-3H8Z"/><circle cx="12" cy="14" r="4"/></svg>Take a photo</button><button id="choose-photo" class="button secondary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Choose a photo</button></div>
+                    <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                    <input id="phone-photo" type="file" accept="image/*" capture="environment" hidden>
+                    <p class="file-hint">Or drag and drop · JPG, PNG, WebP · up to 5 MB after resizing</p>
+                  </div>
+                  <div class="upload-footer"><button id="start-camera" class="text-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Use live camera</button><button id="submit" class="button continue-button" type="submit" disabled><span>Read this report</span><span class="continue-arrow" aria-hidden="true">→</span></button></div>
+                </form>
+                <div class="camera-panel" id="camera-panel" hidden><video id="camera" autoplay muted playsinline aria-label="Live report camera preview"></video><div class="camera-controls"><button id="capture" class="button primary" type="button" disabled>Capture photo</button><button id="stop-camera" class="button secondary" type="button" disabled>Close camera</button></div><p class="helper">Frame the complete report. The rear camera is preferred when available.</p></div>
+              </section>
+              <aside class="clarity-card" aria-labelledby="clarity-heading">
+                <div class="clarity-copy">
+                  <span class="section-kicker">MADE FOR UNDERSTANDING</span>
+                  <h2 id="clarity-heading">More than a<br> high or low.</h2>
+                  <p>A reading that helps you see what the numbers mean and what to ask next.</p>
+                  <ul class="benefit-list">
+                    <li>
+                      <span class="benefit-dot" aria-hidden="true"></span>
+                      <div><strong>Your numbers, in context</strong><span>Compared with the range printed on your report.</span></div>
+                    </li>
+                    <li>
+                      <span class="benefit-dot" aria-hidden="true"></span>
+                      <div><strong>Words that make sense</strong><span>Simple explanations of six key blood count measures.</span></div>
+                    </li>
+                    <li>
+                      <span class="benefit-dot" aria-hidden="true"></span>
+                      <div><strong>You stay in the loop</strong><span>Check every reading before an explanation appears.</span></div>
+                    </li>
+                  </ul>
+                  <div class="clarity-footnote">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg>
+                    For understanding, not for diagnosis.
+                  </div>
+                </div>
+              </aside>
+            </div>
+            <section class="sample-section" aria-labelledby="sample-heading"><div class="section-heading"><div><h2 id="sample-heading">A first look, without the upload.</h2><p>Fictional reports. Real reading workflow. No personal information needed.</p></div><span class="sample-badge">DEMO LIBRARY</span></div><div id="samples" class="sample-grid"><p class="helper">Loading example reports…</p></div></section>
+            <div class="scope-note"><span class="scope-note-icon" aria-hidden="true">i</span><p><strong>Focused on the essentials.</strong> ReportLens reads WBC, RBC, hemoglobin, hematocrit, MCV, and platelets from English CBC reports. Crop out your name, birth date, and other identifying details before uploading.</p></div>
+          </div>
+
+          <section id="active-report" hidden aria-labelledby="active-heading"><div class="active-toolbar"><button id="back-to-upload" class="text-button" type="button">← Add another report</button><button id="delete-active" class="text-button destructive" type="button">Delete report</button></div><div class="active-title"><div><div id="active-source" class="section-kicker"></div><h2 id="active-heading"></h2><p id="active-meta" class="helper"></p></div><span id="active-status" class="pill"></span></div><div id="report-content"></div></section>
+        </div>
+      </section>
+
+      <section id="page-history" class="page" hidden aria-labelledby="history-heading"><div class="page-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h1 id="history-heading">Your report history.</h1><p>Return to a reading, check its details, or remove it from this workspace.</p></div><button class="button primary" data-go-new type="button">+ Add a report</button></div><div id="history" class="history-grid" aria-live="polite"></div><p class="helper history-footnote">Showing the latest 30 reports. Deleting a report removes its photo, recognized text, and reading.</p></section>
+
+      <section id="page-guide" class="page" hidden aria-labelledby="guide-heading"><div class="page-heading"><div><div class="eyebrow">A GOOD PLACE TO START</div><h1 id="guide-heading">A guide to the numbers.</h1><p>A complete blood count looks at the cells that carry oxygen, fight infection, and help stop bleeding.</p></div></div><div class="guide-intro card"><span class="guide-symbol" aria-hidden="true">+</span><div><h2>A reference range is a comparison, not a diagnosis.</h2><p>Labs can use different methods and ranges. ReportLens only compares a value with the range printed on the same report. A result outside that range does not automatically mean illness; a result inside it does not guarantee good health.</p><a class="source-link" href="https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/" target="_blank" rel="noopener noreferrer">Read about lab results at MedlinePlus ↗</a></div></div><div id="guide-metrics" class="guide-grid"></div><section class="card guide-checklist"><h2>Bring these questions to your care team.</h2><ul><li>How do these results relate to my symptoms and medical history?</li><li>Has anything changed compared with my earlier reports?</li><li>Is there anything you would like to repeat or follow up?</li></ul><p class="helper">ReportLens does not diagnose conditions, assess urgency, or recommend treatment or medication.</p></section></section>
+      <footer class="main-footer"><span>ReportLens <span class="footer-divider">/</span> Clarity, one report at a time.</span><span>Educational support · Not a medical diagnosis</span></footer>
+    </main>
+  </div>
+</body>
+</html>

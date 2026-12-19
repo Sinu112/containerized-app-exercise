@@ -1,0 +1,19 @@
+[tool.black]
+target-version = ['py312']
+line-length = 88
+
+[tool.pylint.main]
+py-version = '3.12'
+extension-pkg-allow-list = ['cv2']
+
+[tool.pylint.format]
+max-line-length = 88
+
+[tool.pylint.design]
+max-locals = 20
+
+[tool.pylint.typecheck]
+generated-members = ['cv2.*']
+
+[tool.pytest.ini_options]
+testpaths = ['tests']
